@@ -13,14 +13,22 @@
   product-hotspot dialog::after {
     content: '';
     position: absolute;
-    background: repeating-linear-gradient(45deg, hsl(0 100% 50% / 0.2) 0 4px, hsl(0 100% 50%) 4px 5px), hsl(0 100% 50% / 0.3);
+    background:
+      repeating-linear-gradient(
+        45deg,
+        hsl(0 100% 50% / 0.2) 0 4px,
+        hsl(0 100% 50%) 4px 5px
+      ),
+      hsl(0 100% 50% / 0.3);
     opacity: 0;
     inset: 0;
     width: 100%;
     height: 100%;
     z-index: 10000;
     pointer-events: none;
-    transition: opacity 0.22s ease-out, translate 0.22s .1s ease-out;
+    transition:
+      opacity 0.22s ease-out,
+      translate 0.22s 0.1s ease-out;
     scale: var(--scale-x, 1) var(--scale-y, 1);
     z-index: -1;
   }
@@ -28,16 +36,29 @@
     opacity: 1;
   }
   [data-usetriangle='true'][data-showtriangle='true'] dialog::after {
-    background: repeating-linear-gradient(45deg, hsl(0 100% 50% / 0.2) 0 4px, hsl(140 80% 50%) 4px 5px), hsl(140 100% 50% / 0.4);
+    background:
+      repeating-linear-gradient(
+        45deg,
+        hsl(0 100% 50% / 0.2) 0 4px,
+        hsl(140 80% 50%) 4px 5px
+      ),
+      hsl(140 100% 50% / 0.4);
   }
   dialog[open]:has(div:hover)::after {
-    transition: opacity 0s ease-out, translate 0s ease-out;
-    background: repeating-linear-gradient(45deg, hsl(0 100% 50% / 0.2) 0 4px, hsl(0 100% 50%) 4px 5px);
+    transition:
+      opacity 0s ease-out,
+      translate 0s ease-out;
+    background: repeating-linear-gradient(
+      45deg,
+      hsl(0 100% 50% / 0.2) 0 4px,
+      hsl(0 100% 50%) 4px 5px
+    );
     opacity: 0;
     translate: 0 100%;
     pointer-events: none;
   }
-  [data-placement*='left'],[data-placement*='right'] {
+  [data-placement*='left'],
+  [data-placement*='right'] {
     &::after {
       clip-path: polygon(0 0, 100% 0, 100% 100%);
       width: calc(22px + var(--hotspot-size) * 0.5);
@@ -74,7 +95,6 @@
 }
 
 @layer motion {
-
   img {
     filter: saturate(0.25);
   }
@@ -156,22 +176,21 @@
     transition-property: display, opacity, filter, transform;
     transition-duration: var(--hotspot-entry-duration);
     transition-timing-function: ease;
-   
-    
+
     /* we can only set transition-behavior once we've measured the dialog dimensions */
     &[data-showing='true'] {
       transition-behavior: allow-discrete;
     }
   }
-  
-  
+
   [data-details='true'] {
     /* when we apply the "details", we think about origin and timing */
     product-hotspot dialog {
-      transform: scale(var(--hotspot-scale)) translate(var(--offset-x), var(--offset-y));
+      transform: scale(var(--hotspot-scale))
+        translate(var(--offset-x), var(--offset-y));
       transform-origin: var(--origin-x) var(--origin-y);
-      transition-timing-function: cubic-bezier(0.65,-0.49, 0.35, 1.12);
-      
+      transition-timing-function: cubic-bezier(0.65, -0.49, 0.35, 1.12);
+
       &[data-closing='true'] {
         transition-duration: var(--hotspot-exit-duration);
         transition-timing-function: ease-out;
@@ -184,7 +203,7 @@
     transform: scale(1) translate(0, 0);
     filter: blur(0px);
   }
-  
+
   @starting-style {
     product-hotspot dialog[open][data-showing='true'] {
       opacity: 0;
@@ -193,11 +212,11 @@
     }
 
     [data-details='true'] product-hotspot dialog[open][data-showing='true'] {
-      transform: scale(var(--hotspot-scale)) translate(var(--offset-x), var(--offset-y));
+      transform: scale(var(--hotspot-scale))
+        translate(var(--offset-x), var(--offset-y));
       transform-origin: var(--origin-x) var(--origin-y);
     }
   }
-  
 }
 
 @layer hotspots {
@@ -210,7 +229,7 @@
     left: calc(var(--hotspot-x, 0) * 1cqi - 22px);
     top: calc(var(--hotspot-y, 0) * 1cqb - 22px);
 
-    [data-action="quick-add"] {
+    [data-action='quick-add'] {
       position: absolute;
       inset: 0;
       display: none;
@@ -220,12 +239,12 @@
       }
     }
 
-    [data-action="open-hotspot"] {
+    [data-action='open-hotspot'] {
       @media (max-width: 750px) {
         display: none;
       }
     }
-    
+
     dialog {
       position: absolute;
       inset: unset;
@@ -270,9 +289,9 @@
         }
 
         span {
-          font-size: .875rem;
+          font-size: 0.875rem;
           font-weight: 300;
-          opacity: .7;
+          opacity: 0.7;
         }
 
         s {
@@ -286,13 +305,14 @@
           font-weight: 500;
         }
 
-        h2, p {
+        h2,
+        p {
           margin: 0;
         }
       }
     }
-    
-    button[aria-label="Add to cart"] {
+
+    button[aria-label='Add to cart'] {
       position: absolute;
       bottom: 8px;
       right: 8px;
@@ -305,7 +325,6 @@
       border-radius: 6px;
       background: #0000;
       border: 0;
-
 
       &::after {
         content: '';
@@ -328,8 +347,8 @@
         opacity: 0.5;
       }
     }
-    
-    button[data-action="open-hotspot"] {
+
+    button[data-action='open-hotspot'] {
       width: 44px;
       aspect-ratio: 1;
       border-radius: 50%;
@@ -341,21 +360,22 @@
       outline-offset: -8px;
       /* mix-blend-mode: difference; */
       padding: 0;
-      
-      &::before, &::after {
+
+      &::before,
+      &::after {
         pointer-events: none;
       }
-      
+
       &:is(:hover, :focus-visible) {
         &::after {
           scale: 1.15;
         }
       }
-      
+
       &:has(+ [open])::after {
         scale: 1.5;
       }
-      
+
       &::before {
         mix-blend-mode: difference;
         content: '';
@@ -407,24 +427,25 @@
     [contenteditable] {
       outline-color: #0000;
     }
-    
-    figure, img {
+
+    figure,
+    img {
       max-width: 100%;
       width: 100%;
     }
 
-    [role="group"] {
+    [role='group'] {
       position: absolute;
       inset: 0;
       overflow: hidden;
-      border-radius: .75rem;
-      
+      border-radius: 0.75rem;
+
       ul {
         container-type: size;
         inset: 0;
         height: 100%;
         position: absolute;
-        
+
         padding: 0;
         margin: 0;
         list-style-type: none;
@@ -437,7 +458,7 @@
     }
 
     .figure-wrap {
-      padding: .25rem;
+      padding: 0.25rem;
       background: color-mix(in oklch, canvasText, #0000 95%);
       border-radius: 1rem;
       outline: 2px solid color-mix(in oklch, canvasText, #0000 75%);
@@ -450,11 +471,11 @@
       margin: 0;
       position: relative;
       overflow: hidden;
-      border-radius: .75rem;
+      border-radius: 0.75rem;
       display: grid;
       aspect-ratio: 16 / 9;
       max-height: 100%;
-      
+
       img {
         max-width: 100%;
         aspect-ratio: 16 / 9;
@@ -465,7 +486,6 @@
         border-radius: 1rem;
       }
     }
-    
   }
 }
 
@@ -523,8 +543,9 @@
     display: grid;
     place-items: center;
     min-height: 100vh;
-    font-family: 'SF Pro Text', 'SF Pro Icons', 'AOS Icons', 'Helvetica Neue',
-      Helvetica, Arial, sans-serif, system-ui;
+    font-family:
+      'SF Pro Text', 'SF Pro Icons', 'AOS Icons', 'Helvetica Neue', Helvetica,
+      Arial, sans-serif, system-ui;
   }
 
   body::before {
@@ -534,11 +555,8 @@
     height: 100vh;
     width: 100vw;
     position: fixed;
-    background: linear-gradient(
-          90deg,
-          var(--line) 1px,
-          transparent 1px var(--size)
-        )
+    background:
+      linear-gradient(90deg, var(--line) 1px, transparent 1px var(--size))
         calc(var(--size) * 0.36) 50% / var(--size) var(--size),
       linear-gradient(var(--line) 1px, transparent 1px var(--size)) 0%
         calc(var(--size) * 0.32) / var(--size) var(--size);
