@@ -3,7 +3,6 @@
 @layer normalize, base, demo, hotspots, motion, safety;
 
 @layer safety {
-  /* this is for a hover triangle between the dialog and the trigger */
   [data-usetriangle='true'] dialog::after {
     pointer-events: all;
   }
