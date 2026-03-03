@@ -11,7 +11,7 @@ const config = {
 };
 
 const hotspots = [];
-const hotspotControls = new Map(); // Keep track of hotspot controls
+const hotspotControls = new Map(); 
 
 const ctrl = new Pane({
   title: 'config',
@@ -92,8 +92,6 @@ const addHotspot = (x, y) => {
 
   // Store folder reference
   hotspotControls.set(id, folder);
-
-  // Create DOM element
   const li = document.createElement('li');
   li.innerHTML = `
     <product-hotspot data-id="${id}" x="${hotspot.x}" y="${hotspot.y}">
